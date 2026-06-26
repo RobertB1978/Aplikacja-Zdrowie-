@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /workspaces/{workspaceId} {
+      allow read, write: if true;
+      
+      match /collections/{docId} { allow read, write: if true; }
+      match /places/{docId} { allow read, write: if true; }
+      match /notes/{docId} { allow read, write: if true; }
+      match /votes/{docId} { allow read, write: if true; }
+      match /dayPlans/{docId} { allow read, write: if true; }
+      match /trips/{docId} { allow read, write: if true; }
+      match /messages/{docId} { allow read, write: if true; }
+      match /activityLogs/{docId} { allow read, write: if true; }
+      match /presence/{docId} { allow read, write: if true; }
+      match /chatGroups/{docId} { allow read, write: if true; }
+      match /photos/{docId} { allow read, write: if true; }
+      match /calendarEvents/{docId} { allow read, write: if true; }
+
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AtlasFlow",
+  "description": "AtlasFlow to prywatny, dostosowany do urządzeń mobilnych planer miejsc do odkrywania dla rodzin",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
